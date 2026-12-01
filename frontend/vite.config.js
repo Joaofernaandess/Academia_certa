@@ -8,6 +8,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'logo-zenite.png'],
+      workbox: {
+        navigateFallbackDenylist: [/^\/v1\//]
+      },
       manifest: {
         id: '/',
         name: 'Academia Certa',
@@ -55,5 +58,24 @@ export default defineConfig({
     }
   },
   server: {
+    host: true,
+    allowedHosts: true,
+    proxy: {
+      '/v1': {
+        target: 'http://localhost:5120',
+        changeOrigin: true
+      }
+    }
+  },
+  preview: {
+    host: true,
+    port: 4173,
+    allowedHosts: true,
+    proxy: {
+      '/v1': {
+        target: 'http://localhost:5120',
+        changeOrigin: true
+      }
+    }
   }
 });
